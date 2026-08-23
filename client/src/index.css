@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, sans-serif;
+  --font-body: "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg: #0a0f1e;
+  --color-surface: #111a2e;
+  --color-surface-2: #17213a;
+  --color-surface-3: #1e2a47;
+  --color-border: #263254;
+  --color-border-soft: #1c273f;
+  --color-text: #e8ecf5;
+  --color-text-muted: #8d96b3;
+  --color-text-dim: #5c6584;
+
+  --color-accent: #4f8cff;
+  --color-accent-soft: #17284d;
+  --color-accent-hover: #6ba0ff;
+
+  --color-success: #34d399;
+  --color-success-soft: #10261f;
+  --color-warning: #f5b84e;
+  --color-warning-soft: #2b220f;
+  --color-danger: #f0685c;
+  --color-danger-soft: #2b1616;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-3) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--color-surface-3); border-radius: 8px; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.mono { font-family: var(--font-mono); }
+.font-display { font-family: var(--font-display); }
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.stage-dot-active { animation: pulseDot 1.1s ease-in-out infinite; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg-enter { animation: fadeSlideIn 0.25s ease-out; }
